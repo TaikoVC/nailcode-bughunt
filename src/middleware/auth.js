@@ -1,7 +1,7 @@
 // Protege rutas: solo pasan usuarios con sesión iniciada.
 export function requiereSesion(req, res, next) {
   if (req.session?.usuario) return next();
-  if (req.path.startsWith('/api/')) return res.status(401).json({ error: 'Inicia sesión para continuar.' });
+  if (req.originalUrl.startsWith('/api/')) return res.status(401).json({ error: 'Inicia sesión para continuar.' });
   return res.redirect('/login.html');
 }
 

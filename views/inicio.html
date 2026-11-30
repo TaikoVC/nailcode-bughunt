@@ -5,15 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio | BugHunt · NailCode Studio</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
-  <main class="acceso__form">
-    <div class="tarjeta">
-      <h2 id="saludo">Hola</h2>
-      <p class="sub">Sesión iniciada. El clima y el menú llegan en el paso 4.</p>
-      <button class="boton boton--fantasma" id="salir">Cerrar sesión</button>
+  <header class="barra">
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="34" height="34"><span>BugHunt</span></a>
+    <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Principal">
+      <a href="/inicio">Inicio</a>
+      <a href="/busqueda">Búsqueda</a>
+      <a href="/productos">Productos</a>
+      <a href="/acerca">Acerca de</a>
+    </nav>
+    <div class="barra__usuario">
+      <span id="nombre-usuario" class="chip"></span>
+      <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
+  </header>
+  <main class="contenido">
+    <section class="panel-dia">
+      <div class="panel-dia__saludo">
+        <p class="sobretitulo" id="fecha"></p>
+        <h1 id="saludo">Hola</h1>
+        <p class="ubicacion" id="ubicacion" aria-live="polite">Buscando tu ubicación…</p>
+        <p class="consejo" id="consejo"></p>
+      </div>
+      <article class="clima" id="clima" aria-busy="true">
+        <div class="clima__icono" id="clima-icono"></div>
+        <div>
+          <p class="clima__temp"><span id="clima-temp">--</span>°C</p>
+          <p class="clima__desc" id="clima-desc">Cargando el clima…</p>
+          <dl class="clima__datos">
+            <div><dt>Sensación</dt><dd id="clima-sens">--</dd></div>
+            <div><dt>Humedad</dt><dd id="clima-hum">--</dd></div>
+            <div><dt>Viento</dt><dd id="clima-viento">--</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="t-pron">
+      <h2 class="titulo-seccion" id="t-pron">Pronóstico de 5 días</h2>
+      <ol class="pronostico" id="pronostico"></ol>
+    </section>
+
+    <section aria-labelledby="t-accesos">
+      <h2 class="titulo-seccion" id="t-accesos">¿Qué quieres hacer hoy?</h2>
+      <div class="accesos">
+        <a class="acceso-tarjeta" href="/busqueda"><span class="acceso-tarjeta__num">01</span><h3>Agenda una reunión</h3><p>Encuentra cafés y coworkings cerca de ti para vernos en persona.</p></a>
+        <a class="acceso-tarjeta" href="/productos"><span class="acceso-tarjeta__num">02</span><h3>Contrata un servicio</h3><p>Sitios, sistemas y planes de mantenimiento con BugHunt incluido.</p></a>
+        <a class="acceso-tarjeta" href="/acerca"><span class="acceso-tarjeta__num">03</span><h3>Conócenos</h3><p>Quiénes somos y dónde estamos en Plaza Pinocelli.</p></a>
+      </div>
+    </section>
   </main>
   <script type="module" src="/js/inicio.js"></script>
 </body>

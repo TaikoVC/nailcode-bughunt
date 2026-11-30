@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool } from './src/db.js';
 import authRoutes from './src/routes/auth.js';
+import climaRoutes from './src/routes/clima.js';
 import { requiereSesion, soloJsonMismoOrigen } from './src/middleware/auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -38,18 +39,26 @@ app.use(session({
 
 app.use('/api', soloJsonMismoOrigen);
 app.use('/api/auth', authRoutes);
+app.use(['/api/clima', '/api/ubicacion'], requiereSesion);
+app.use('/api', climaRoutes);
 
 app.get('/api/salud', (req, res) => {
   res.json({ ok: true, servicio: 'BugHunt', hora: new Date().toISOString() });
 });
 
 // Páginas privadas: viven en /views y solo se entregan con sesión.
-const privadas = { '/inicio': 'inicio.html' };
+const privadas = {
+  '/inicio': 'inicio.html',
+  '/busqueda': 'busqueda.html',
+  '/productos': 'productos.html',
+  '/acerca': 'acerca.html',
+};
 for (const [ruta, archivo] of Object.entries(privadas)) {
   app.get(ruta, requiereSesion, (req, res) => res.sendFile(path.join(__dirname, 'views', archivo)));
 }
 
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+// En desarrollo sin caché (ves tus cambios al instante); en producción 10 min + ETag.
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: enProduccion ? '10m' : 0 }));
 
 app.use((req, res) => res.status(404).json({ error: 'No encontrado' }));
 
