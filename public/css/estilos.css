@@ -1,0 +1,97 @@
+/* BugHunt · NailCode Studio — sistema visual "reino subterráneo" */
+:root {
+  --noche: #070a12;      /* fondo, casi negro azulado */
+  --abismo: #0e1422;     /* superficies */
+  --piedra: #1a2336;     /* bordes y separadores */
+  --hueso: #ece6d6;      /* texto principal */
+  --ceniza: #9aa3b5;     /* texto secundario */
+  --luz: #8fe3ff;        /* acento: brillo de luciérnaga */
+  --luz-suave: rgba(143, 227, 255, .14);
+  --error: #ff8a7a;
+  --ok: #9be7a8;
+  --radio: 14px;
+  --fuente-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(143,227,255,.08), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(143,227,255,.05), transparent 60%),
+    var(--noche);
+  color: var(--hueso);
+  font: 16px/1.55 var(--fuente-texto);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--luz); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 600; line-height: 1.1; margin: 0 0 .4em; }
+:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+
+/* ---------- Pantallas de acceso (login y registro) ---------- */
+.acceso { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.acceso__escena {
+  position: relative; overflow: hidden; padding: 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid var(--piedra);
+  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)), var(--abismo);
+}
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--hueso); }
+.marca svg { width: 40px; height: 40px; }
+.marca span { font-family: var(--fuente-titulo); font-size: 1.5rem; letter-spacing: .02em; }
+.escena__texto h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); max-width: 12ch; }
+.escena__texto p { color: var(--ceniza); max-width: 38ch; }
+.escena__texto em { color: var(--luz); font-style: normal; }
+/* Luciérnagas flotando (decoración pura, respeta "reducir movimiento") */
+.luciernaga {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--luz); box-shadow: 0 0 12px 4px rgba(143,227,255,.55);
+  animation: flotar 9s ease-in-out infinite;
+}
+.luciernaga:nth-child(1) { top: 22%; left: 70%; }
+.luciernaga:nth-child(2) { top: 48%; left: 82%; animation-delay: -3s; animation-duration: 11s; }
+.luciernaga:nth-child(3) { top: 66%; left: 58%; animation-delay: -6s; }
+.luciernaga:nth-child(4) { top: 34%; left: 90%; animation-delay: -1s; animation-duration: 13s; opacity: .6; }
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0); opacity: .9; }
+  50% { transform: translate(-28px, -36px); opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) { .luciernaga { animation: none; } }
+
+.acceso__form { display: grid; place-items: center; padding: 48px 24px; }
+.tarjeta { width: 100%; max-width: 400px; }
+.tarjeta h2 { font-size: 2.2rem; }
+.tarjeta .sub { color: var(--ceniza); margin: 0 0 28px; }
+
+.campo { display: grid; gap: 6px; margin-bottom: 18px; }
+.campo label { font-size: .9rem; color: var(--ceniza); }
+.campo input {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--hueso);
+  background: var(--abismo); border: 1px solid var(--piedra); border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus { outline: none; border-color: var(--luz); box-shadow: 0 0 0 4px var(--luz-suave); }
+.campo small { color: var(--ceniza); font-size: .8rem; }
+
+.boton {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  width: 100%; padding: 13px 18px; font: 700 1rem var(--fuente-texto);
+  color: var(--noche); background: var(--luz); border: 0; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(143,227,255,.0); transition: box-shadow .2s, transform .05s;
+}
+.boton:hover { box-shadow: 0 0 28px 2px rgba(143,227,255,.35); }
+.boton:active { transform: translateY(1px); }
+.boton[disabled] { opacity: .6; cursor: wait; }
+.boton--fantasma { background: transparent; color: var(--hueso); border: 1px solid var(--piedra); width: auto; }
+
+.aviso { min-height: 1.5em; margin: 0 0 14px; font-size: .92rem; }
+.aviso--error { color: var(--error); }
+.aviso--ok { color: var(--ok); }
+.cambio { margin-top: 22px; color: var(--ceniza); font-size: .95rem; text-align: center; }
+
+@media (max-width: 820px) {
+  .acceso { grid-template-columns: 1fr; }
+  .acceso__escena { padding: 24px 16px; min-height: 220px; border-right: 0; border-bottom: 1px solid var(--piedra); }
+  .escena__texto h1 { font-size: 2.1rem; }
+  .acceso__form { padding: 32px 16px; }
+}
