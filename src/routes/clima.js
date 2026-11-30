@@ -36,8 +36,12 @@ router.get('/clima', async (req, res, next) => {
   const base = `lat=${lat}&lon=${lon}&units=metric&lang=es&appid=${process.env.OPENWEATHER_KEY}`;
   try {
     const datos = await conCache(`${lat},${lon}`, async () => {
-      const [actual, pron] = await Promise.all([pedir(`${OW}/weather?${base}`), pedir(`${OW}/forecast?${base}`)]);
-      return resumir(actual, pron);
+      const [actual, pron, ciudad] = await Promise.all([
+        pedir(`${OW}/weather?${base}`), pedir(`${OW}/forecast?${base}`), nombreCiudad(lat, lon),
+      ]);
+      const datos = resumir(actual, pron);
+      if (ciudad) datos.lugar = ciudad; // OpenWeather da la localidad más cercana de su lista; Geoapify, la ciudad real
+      return datos;
     });
     res.set('Cache-Control', 'private, max-age=600').json(datos);
   } catch (err) {
@@ -46,6 +50,20 @@ router.get('/clima', async (req, res, next) => {
     next(err);
   }
 });
+
+// Geocodificación inversa con Geoapify: coordenadas → nombre de la ciudad.
+// Si falla, no rompe el clima: se usa el nombre que da OpenWeather.
+async function nombreCiudad(lat, lon) {
+  try {
+    const url = `https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lon}&lang=es&format=json&apiKey=${process.env.GEOAPIFY_KEY}`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return null;
+    const x = (await r.json()).results?.[0];
+    return x?.city ?? x?.county ?? null;
+  } catch {
+    return null;
+  }
+}
 
 // Solo enviamos al navegador lo que la página usa (respuestas más ligeras).
 function resumir(a, p) {
