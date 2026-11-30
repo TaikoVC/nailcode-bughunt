@@ -270,6 +270,41 @@ h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 600; line-height: 1
   .contacto__mapa { min-height: 320px; }
 }
 
+/* ---------- Productos ---------- */
+.banda-pruebas { margin: 0; padding: 12px 16px; border: 1px dashed var(--luz); border-radius: 12px; color: var(--ceniza); }
+.banda-pruebas b { color: var(--luz); }
+.banda-pruebas code { color: var(--hueso); background: var(--abismo); padding: 2px 6px; border-radius: 6px; }
+.catalogo { display: grid; gap: 40px; }
+.grupo__cab { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--piedra); padding-bottom: 8px; }
+.grupo__cab h2 { font-size: 1.9rem; margin: 0; }
+.grupo__cab span { color: var(--luz); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.grupo__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.producto {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  border: 1px solid var(--piedra); border-radius: var(--radio); background: var(--abismo);
+}
+.producto h3 { font-size: 1.6rem; margin: 0; }
+.producto__desc { color: var(--ceniza); margin: 0; flex: 1; }
+.producto__precio { margin: 6px 0; }
+.producto__precio b { font: 600 2.2rem var(--fuente-titulo); color: var(--hueso); }
+.producto__precio span { color: var(--ceniza); }
+.producto--destacado { border-color: var(--luz); box-shadow: 0 0 40px -10px rgba(143,227,255,.45); }
+.producto__sello { position: absolute; top: -12px; right: 20px; padding: 3px 12px; border-radius: 999px; background: var(--luz); color: var(--noche); font-size: .78rem; font-weight: 700; }
+
+/* ---------- Pago exitoso ---------- */
+.recibo { max-width: 520px; margin: 40px auto; padding: 40px; text-align: center; border: 1px solid var(--piedra); border-radius: 20px;
+  background: radial-gradient(300px 160px at 50% 0%, rgba(143,227,255,.14), transparent 70%), var(--abismo); }
+.recibo__logo { filter: drop-shadow(0 0 16px rgba(143,227,255,.5)); }
+.recibo h1 { font-size: 2.6rem; }
+.recibo__datos { display: grid; gap: 10px; margin: 24px 0; text-align: left; }
+.recibo__datos div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--piedra); }
+.recibo__datos dt { color: var(--ceniza); }
+.recibo__datos dd { margin: 0; font-weight: 700; }
+.recibo__acciones { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.recibo__acciones .boton { width: auto; text-decoration: none; }
+@media (max-width: 600px) { .recibo { padding: 28px 20px; margin: 0; } .recibo__acciones { flex-direction: column; } .recibo__acciones .boton { width: 100%; } }
+.contenido > .aviso:empty { display: none; }
+
 /* Mapa: las teselas de OpenStreetMap son claras; se invierten para seguir la paleta nocturna.
    Solo se filtra la capa de teselas, los marcadores conservan sus colores. */
 .leaflet-tile-pane { filter: invert(1) hue-rotate(185deg) brightness(0.9) contrast(0.85) saturate(0.55); }

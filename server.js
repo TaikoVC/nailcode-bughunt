@@ -10,6 +10,7 @@ import { pool } from './src/db.js';
 import authRoutes from './src/routes/auth.js';
 import climaRoutes from './src/routes/clima.js';
 import lugaresRoutes from './src/routes/lugares.js';
+import productosRoutes from './src/routes/productos.js';
 import { requiereSesion, soloJsonMismoOrigen } from './src/middleware/auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -47,9 +48,10 @@ app.use(session({
 
 app.use('/api', soloJsonMismoOrigen);
 app.use('/api/auth', authRoutes);
-app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones'], requiereSesion);
+app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones', '/api/productos', '/api/pagos', '/api/pedidos'], requiereSesion);
 app.use('/api', climaRoutes);
 app.use('/api', lugaresRoutes);
+app.use('/api', productosRoutes);
 
 app.get('/api/salud', (req, res) => {
   res.json({ ok: true, servicio: 'BugHunt', hora: new Date().toISOString() });
@@ -61,6 +63,7 @@ const privadas = {
   '/busqueda': 'busqueda.html',
   '/productos': 'productos.html',
   '/acerca': 'acerca.html',
+  '/pago-exitoso': 'pago-exitoso.html',
 };
 for (const [ruta, archivo] of Object.entries(privadas)) {
   app.get(ruta, requiereSesion, (req, res) => res.sendFile(path.join(__dirname, 'views', archivo)));

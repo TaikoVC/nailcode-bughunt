@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago recibido | BugHunt · NailCode Studio</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="34" height="34"><span>BugHunt</span></a>
+    <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Principal">
+      <a href="/inicio">Inicio</a>
+      <a href="/busqueda">Búsqueda</a>
+      <a href="/productos">Productos</a>
+      <a href="/acerca">Acerca de</a>
+    </nav>
+    <div class="barra__usuario">
+      <span id="nombre-usuario" class="chip"></span>
+      <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
+    </div>
+  </header>
+      <main class="contenido">
+    <section class="recibo" id="recibo" aria-busy="true">
+      <img src="/logo.svg" alt="" width="72" height="72" class="recibo__logo">
+      <p class="sobretitulo">Pago</p>
+      <h1 id="titulo">Verificando tu pago…</h1>
+      <p class="sub" id="detalle">Estamos confirmando con Stripe.</p>
+      <dl class="recibo__datos" id="datos" hidden>
+        <div><dt>Servicio</dt><dd id="r-producto"></dd></div>
+        <div><dt>Monto</dt><dd id="r-monto"></dd></div>
+        <div><dt>Folio</dt><dd id="r-folio"></dd></div>
+      </dl>
+      <div class="recibo__acciones">
+        <a class="boton" href="/inicio">Ir al inicio</a>
+        <a class="boton boton--fantasma" href="/productos">Ver productos</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/pago.js"></script>
+</body>
+</html>
