@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { pool } from './src/db.js';
 import authRoutes from './src/routes/auth.js';
 import climaRoutes from './src/routes/clima.js';
+import lugaresRoutes from './src/routes/lugares.js';
 import { requiereSesion, soloJsonMismoOrigen } from './src/middleware/auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,7 +23,14 @@ if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
 
 app.disable('x-powered-by');
 if (enProduccion) app.set('trust proxy', 1); // Render pone un proxy HTTPS delante
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      // Permite solo las imágenes del mapa oscuro de CARTO (basado en OpenStreetMap).
+      'img-src': ["'self'", 'data:', 'https://tile.openstreetmap.org'],
+    },
+  },
+}));
 app.use(compression());
 app.use(express.json({ limit: '10kb' }));
 
@@ -39,8 +47,9 @@ app.use(session({
 
 app.use('/api', soloJsonMismoOrigen);
 app.use('/api/auth', authRoutes);
-app.use(['/api/clima', '/api/ubicacion'], requiereSesion);
+app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones'], requiereSesion);
 app.use('/api', climaRoutes);
+app.use('/api', lugaresRoutes);
 
 app.get('/api/salud', (req, res) => {
   res.json({ ok: true, servicio: 'BugHunt', hora: new Date().toISOString() });
@@ -57,6 +66,8 @@ for (const [ruta, archivo] of Object.entries(privadas)) {
   app.get(ruta, requiereSesion, (req, res) => res.sendFile(path.join(__dirname, 'views', archivo)));
 }
 
+// Leaflet se sirve desde nuestro servidor (no desde un CDN externo): menos riesgo y CSP más estricta.
+app.use('/vendor/leaflet', express.static(path.join(__dirname, 'node_modules/leaflet/dist'), { maxAge: '7d' }));
 // En desarrollo sin caché (ves tus cambios al instante); en producción 10 min + ETag.
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: enProduccion ? '10m' : 0 }));
 

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
@@ -25,10 +26,53 @@
       <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
   </header>
-  <main class="contenido">
-    <h1>NailCode Studio</h1>
-    <p class="sub">Esta sección se construye en el siguiente paso.</p>
+    <main class="contenido">
+    <section class="historia">
+      <div>
+        <p class="sobretitulo">Acerca de</p>
+        <h1>Cazadores de bugs desde Ciudad Juárez</h1>
+        <p class="lead">NailCode Studio nació en 2026 en la UTCJ, cuando dos estudiantes notaron que muchos negocios de la ciudad tenían sitios web que nadie cuidaba: formularios rotos, páginas que no cargaban en el celular, catálogos desactualizados.</p>
+        <p class="sub">El nombre viene del aguijón (<em>nail</em>), el arma con la que se caza a los bichos de un reino subterráneo. Nosotros cazamos los <em>bugs</em> del software: hacemos sitios y sistemas para pymes, y con BugHunt el cliente reporta cualquier falla y ve cómo la resolvemos.</p>
+      </div>
+      <dl class="cifras">
+        <div><dt>Fundación</dt><dd>Agosto 2026</dd></div>
+        <div><dt>Equipo</dt><dd>2 socios</dd></div>
+        <div><dt>Respuesta a reportes</dt><dd>&lt; 24 h</dd></div>
+      </dl>
+    </section>
+
+    <section class="valores" aria-labelledby="t-valores">
+      <h2 class="titulo-seccion" id="t-valores">Lo que nos mueve</h2>
+      <div class="accesos">
+        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Misión</span><h3>Que tu sitio funcione</h3><p>Dar a los negocios de la frontera sitios y sistemas confiables, y cuidarlos después de entregarlos.</p></article>
+        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Visión</span><h3>El aliado técnico de las pymes</h3><p>Ser en 2030 el equipo de confianza de 100 negocios de Juárez y El Paso.</p></article>
+        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Cómo trabajamos</span><h3>Claro y cercano</h3><p>Precios en pesos, sin tecnicismos, con reuniones en persona y seguimiento visible en BugHunt.</p></article>
+      </div>
+    </section>
+
+    <section class="equipo" aria-labelledby="t-equipo">
+      <h2 class="titulo-seccion" id="t-equipo">El equipo</h2>
+      <div class="equipo__lista">
+        <article class="persona"><span class="persona__inicial" aria-hidden="true">IV</span><div><h3>Ivan Valle Cortes</h3><p class="sub">Cofundador · Desarrollo y servidor</p></div></article>
+        <article class="persona"><span class="persona__inicial" aria-hidden="true">GR</span><div><h3>Gustavo Ríos Guillén</h3><p class="sub">Cofundador · Calidad y atención a clientes</p></div></article>
+      </div>
+    </section>
+
+    <section class="contacto" aria-labelledby="t-contacto">
+      <div class="contacto__datos">
+        <h2 class="titulo-seccion" id="t-contacto">Contacto</h2>
+        <dl>
+          <div><dt>Dirección</dt><dd>Local 14-B, Plaza Pinocelli<br>Av. Miguel de la Madrid 7908, Lote Bravo<br>C.P. 32695, Ciudad Juárez, Chih.</dd></div>
+          <div><dt>Teléfono</dt><dd>656 555 0142</dd></div>
+          <div><dt>Correo</dt><dd>contacto@nailcode.mx</dd></div>
+          <div><dt>Horario</dt><dd>Lunes a viernes 9:00 a 18:00<br>Sábados 10:00 a 14:00</dd></div>
+          <div><dt>RFC</dt><dd>NST260815QA1</dd></div>
+        </dl>
+        <p class="nota">Empresa ficticia creada para un proyecto escolar de la UTCJ. Los datos de contacto no son reales.</p>
+      </div>
+      <div class="contacto__mapa" id="mapa" role="region" aria-label="Mapa de la ubicación de NailCode Studio"></div>
+    </section>
   </main>
-  <script type="module" src="/js/sesion.js"></script>
+  <script type="module" src="/js/acerca.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
@@ -25,10 +26,53 @@
       <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
   </header>
-  <main class="contenido">
-    <h1>Punto de reunión</h1>
-    <p class="sub">Esta sección se construye en el siguiente paso.</p>
+    <main class="contenido contenido--ancho">
+    <header class="encabezado">
+      <p class="sobretitulo">Búsqueda</p>
+      <h1>Encuentra un punto de reunión</h1>
+      <p class="sub">No tenemos sala de juntas propia: nos vemos donde te quede cerca. Elige un lugar, propón fecha y hora, y nosotros llegamos.</p>
+    </header>
+
+    <section class="buscador">
+      <div class="buscador__panel">
+        <fieldset class="filtros">
+          <legend>¿Qué tipo de lugar?</legend>
+          <label><input type="radio" name="categoria" value="cafes" checked><span>Cafés</span></label>
+          <label><input type="radio" name="categoria" value="restaurantes"><span>Restaurantes</span></label>
+          <label><input type="radio" name="categoria" value="bibliotecas"><span>Bibliotecas</span></label>
+          <label><input type="radio" name="categoria" value="plazas"><span>Plazas</span></label>
+        </fieldset>
+        <label class="radio-busqueda">Distancia máxima <output id="radio-valor">2 km</output>
+          <input type="range" id="radio" min="500" max="5000" step="500" value="2000">
+        </label>
+        <p class="estado" id="estado" aria-live="polite">Buscando tu ubicación…</p>
+        <ol class="resultados" id="resultados"></ol>
+      </div>
+      <div class="buscador__mapa" id="mapa" role="region" aria-label="Mapa de lugares cercanos"></div>
+    </section>
+
+    <dialog class="dialogo" id="dialogo">
+      <form method="dialog" id="form-reunion">
+        <p class="sobretitulo">Proponer reunión</p>
+        <h2 id="dialogo-lugar">Lugar</h2>
+        <p class="sub" id="dialogo-direccion"></p>
+        <div class="campo">
+          <label for="fecha">Fecha y hora</label>
+          <input type="datetime-local" id="fecha" required>
+        </div>
+        <p class="aviso" id="aviso-reunion" role="alert"></p>
+        <div class="dialogo__acciones">
+          <button class="boton boton--fantasma" value="cancelar" formnovalidate>Cancelar</button>
+          <button class="boton" value="ok" id="btn-proponer">Proponer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section aria-labelledby="t-reuniones">
+      <h2 class="titulo-seccion" id="t-reuniones">Tus próximas reuniones</h2>
+      <ul class="reuniones" id="reuniones"><li class="sub">Aún no has propuesto ninguna.</li></ul>
+    </section>
   </main>
-  <script type="module" src="/js/sesion.js"></script>
+  <script type="module" src="/js/busqueda.js"></script>
 </body>
 </html>

@@ -16,4 +16,5 @@ export const pool = mysql.createPool({
   ssl,
   connectionLimit: 5,
   charset: 'utf8mb4',
+  timezone: 'Z',        // fechas siempre en UTC; el navegador las muestra en hora local
 });
