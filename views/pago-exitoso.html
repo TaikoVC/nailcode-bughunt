@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080f">
   <title>Pago recibido | BugHunt · NailCode Studio</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
-  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202">
+  <script src="/js/preferencias.js?v=20261202"></script>
 </head>
 <body>
+  <div class="fondo" aria-hidden="true"></div>
   <header class="barra">
-    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="34" height="34"><span>BugHunt</span></a>
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="32" height="32"><span>BugHunt</span></a>
     <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
     <nav class="barra__nav" id="nav-principal" aria-label="Principal">
       <a href="/inicio">Inicio</a>
@@ -25,9 +28,9 @@
       <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
   </header>
-      <main class="contenido">
-    <section class="recibo" id="recibo" aria-busy="true">
-      <img src="/logo.svg" alt="" width="72" height="72" class="recibo__logo">
+  <main class="contenido">
+    <section class="recibo marco aparecer" id="recibo" aria-busy="true">
+      <div class="recibo__sello"><img src="/logo.svg" alt="" width="48" height="48"></div>
       <p class="sobretitulo">Pago</p>
       <h1 id="titulo">Verificando tu pago…</h1>
       <p class="sub" id="detalle">Estamos confirmando con Stripe.</p>
@@ -42,6 +45,7 @@
       </div>
     </section>
   </main>
-  <script type="module" src="/js/pago.js"></script>
+  <script type="module" src="/js/pago.js?v=20261202"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202"></script>
 </body>
 </html>

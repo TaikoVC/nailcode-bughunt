@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080f">
   <title>Inicio | BugHunt · NailCode Studio</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
-  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202">
+  <script src="/js/preferencias.js?v=20261202"></script>
 </head>
 <body>
+  <div class="fondo" aria-hidden="true"></div>
   <header class="barra">
-    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="34" height="34"><span>BugHunt</span></a>
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="32" height="32"><span>BugHunt</span></a>
     <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
     <nav class="barra__nav" id="nav-principal" aria-label="Principal">
       <a href="/inicio">Inicio</a>
@@ -27,16 +30,16 @@
   </header>
   <main class="contenido">
     <section class="panel-dia">
-      <div class="panel-dia__saludo">
+      <div class="panel-dia__saludo aparecer">
         <p class="sobretitulo" id="fecha"></p>
-        <h1 id="saludo">Hola</h1>
+        <h1 id="saludo">Hola.</h1>
         <p class="ubicacion" id="ubicacion" aria-live="polite">Buscando tu ubicación…</p>
         <p class="consejo" id="consejo"></p>
       </div>
-      <article class="clima" id="clima" aria-busy="true">
+      <article class="clima marco" id="clima" aria-busy="true" aria-label="Clima actual">
         <div class="clima__icono" id="clima-icono"></div>
         <div>
-          <p class="clima__temp"><span id="clima-temp">--</span>°C</p>
+          <p class="clima__temp"><span id="clima-temp">--</span><small id="clima-unidad">°C</small></p>
           <p class="clima__desc" id="clima-desc">Cargando el clima…</p>
           <dl class="clima__datos">
             <div><dt>Sensación</dt><dd id="clima-sens">--</dd></div>
@@ -47,20 +50,21 @@
       </article>
     </section>
 
-    <section aria-labelledby="t-pron">
-      <h2 class="titulo-seccion" id="t-pron">Pronóstico de 5 días</h2>
+    <section class="revelar" aria-labelledby="t-pron">
+      <h2 class="titulo-seccion" id="t-pron">Los próximos cinco días</h2>
       <ol class="pronostico" id="pronostico"></ol>
     </section>
 
-    <section aria-labelledby="t-accesos">
+    <section class="revelar" aria-labelledby="t-accesos">
       <h2 class="titulo-seccion" id="t-accesos">¿Qué quieres hacer hoy?</h2>
       <div class="accesos">
-        <a class="acceso-tarjeta" href="/busqueda"><span class="acceso-tarjeta__num">01</span><h3>Agenda una reunión</h3><p>Encuentra cafés y restaurantes cerca de ti para vernos en persona.</p></a>
-        <a class="acceso-tarjeta" href="/productos"><span class="acceso-tarjeta__num">02</span><h3>Contrata un servicio</h3><p>Sitios, sistemas y planes de mantenimiento con BugHunt incluido.</p></a>
-        <a class="acceso-tarjeta" href="/acerca"><span class="acceso-tarjeta__num">03</span><h3>Conócenos</h3><p>Quiénes somos y dónde estamos en Plaza Pinocelli.</p></a>
+        <a class="ruta marco" href="/busqueda"><span class="ruta__num" aria-hidden="true">I</span><h3>Agenda una reunión</h3><p>Elige un café o restaurante cerca de ti y nosotros llegamos.</p><span class="ruta__ir">Buscar lugar <span aria-hidden="true">→</span></span></a>
+        <a class="ruta marco" href="/productos"><span class="ruta__num" aria-hidden="true">II</span><h3>Contrata un servicio</h3><p>Sitios, sistemas y mantenimiento con BugHunt incluido.</p><span class="ruta__ir">Ver catálogo <span aria-hidden="true">→</span></span></a>
+        <a class="ruta marco" href="/acerca"><span class="ruta__num" aria-hidden="true">III</span><h3>Conócenos</h3><p>Quiénes somos y dónde estamos en Plaza Pinocelli.</p><span class="ruta__ir">Leer más <span aria-hidden="true">→</span></span></a>
       </div>
     </section>
   </main>
-  <script type="module" src="/js/inicio.js"></script>
+  <script type="module" src="/js/inicio.js?v=20261202"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202"></script>
 </body>
 </html>

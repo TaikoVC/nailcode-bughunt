@@ -29,6 +29,9 @@ app.use(helmet({
     directives: {
       // Permite solo las imágenes del mapa oscuro de CARTO (basado en OpenStreetMap).
       'img-src': ["'self'", 'data:', 'https://tile.openstreetmap.org'],
+      // Fuentes y estilos solo de nuestro servidor (ya no se usa Google Fonts).
+      'font-src': ["'self'"],
+      'style-src': ["'self'", "'unsafe-inline'"],
     },
   },
 }));
@@ -71,6 +74,8 @@ for (const [ruta, archivo] of Object.entries(privadas)) {
 
 // Leaflet se sirve desde nuestro servidor (no desde un CDN externo): menos riesgo y CSP más estricta.
 app.use('/vendor/leaflet', express.static(path.join(__dirname, 'node_modules/leaflet/dist'), { maxAge: '7d' }));
+// Fuentes: nunca cambian de contenido, así que se guardan un año en el navegador.
+app.use('/fuentes', express.static(path.join(__dirname, 'public/fuentes'), { maxAge: '365d', immutable: true }));
 // En desarrollo sin caché (ves tus cambios al instante); en producción 10 min + ETag.
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: enProduccion ? '10m' : 0 }));
 

@@ -6,9 +6,9 @@ const aviso = $('#aviso');
 
 // Agrupamos el catálogo por modelo de negocio (el mismo del BMC).
 const MODELOS = {
-  venta_directa: { titulo: 'Proyectos', nota: 'Venta directa · pago único' },
-  producto_servicio: { titulo: 'Mantenimiento', nota: 'Producto como servicio · mensual' },
-  suscripcion: { titulo: 'BugHunt', nota: 'Suscripción · mensual' },
+  venta_directa: { num: 'I', titulo: 'Proyectos', nota: 'Venta directa · pago único' },
+  producto_servicio: { num: 'II', titulo: 'Mantenimiento', nota: 'Producto como servicio · mensual' },
+  suscripcion: { num: 'III', titulo: 'BugHunt', nota: 'Suscripción · mensual' },
 };
 const RECOMENDADO = 'mantenimiento-plus';
 
@@ -42,16 +42,17 @@ for (const [modelo, info] of Object.entries(MODELOS)) {
   if (!grupo.length) continue;
   const sec = document.createElement('section');
   sec.className = 'grupo';
-  sec.innerHTML = '<header class="grupo__cab"><h2></h2><span></span></header><div class="grupo__lista"></div>';
+  sec.innerHTML = '<header class="grupo__cab"><span class="grupo__num"></span><h2></h2><span></span></header><div class="grupo__lista"></div>';
+  sec.querySelector('.grupo__num').textContent = info.num;
   sec.querySelector('h2').textContent = info.titulo;
-  sec.querySelector('span').textContent = info.nota;
+  sec.querySelector('.grupo__cab span:last-child').textContent = info.nota;
   for (const p of grupo) {
     const art = document.createElement('article');
-    art.className = `producto${p.slug === RECOMENDADO ? ' producto--destacado' : ''}`;
+    art.className = `producto marco${p.slug === RECOMENDADO ? ' producto--destacado' : ''}`;
     art.innerHTML = `${p.slug === RECOMENDADO ? '<span class="producto__sello">Recomendado</span>' : ''}
       <h3></h3><p class="producto__desc"></p>
       <p class="producto__precio"><b></b><span></span></p>
-      <button class="boton" type="button">Contratar</button>`;
+      <button class="boton${p.slug === RECOMENDADO ? '' : ' boton--fantasma'}" type="button">Contratar</button>`;
     art.querySelector('h3').textContent = p.nombre;
     art.querySelector('.producto__desc').textContent = p.descripcion;
     art.querySelector('.producto__precio b').textContent = pesos(p.precio_centavos);

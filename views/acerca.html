@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080f">
   <title>Acerca de | BugHunt · NailCode Studio</title>
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202">
+  <script src="/js/preferencias.js?v=20261202"></script>
 </head>
 <body>
+  <div class="fondo" aria-hidden="true"></div>
   <header class="barra">
-    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="34" height="34"><span>BugHunt</span></a>
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="32" height="32"><span>BugHunt</span></a>
     <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
     <nav class="barra__nav" id="nav-principal" aria-label="Principal">
       <a href="/inicio">Inicio</a>
@@ -26,11 +29,11 @@
       <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
   </header>
-    <main class="contenido">
+  <main class="contenido">
     <section class="historia">
-      <div>
+      <div class="aparecer">
         <p class="sobretitulo">Acerca de</p>
-        <h1>Cazadores de bugs desde Ciudad Juárez</h1>
+        <h1>Cazadores de bugs desde <em>Ciudad Juárez</em></h1>
         <p class="lead">NailCode Studio nació en 2026 en la UTCJ, cuando dos estudiantes notaron que muchos negocios de la ciudad tenían sitios web que nadie cuidaba: formularios rotos, páginas que no cargaban en el celular, catálogos desactualizados.</p>
         <p class="sub">El nombre viene del aguijón (<em>nail</em>), el arma con la que se caza a los bichos de un reino subterráneo. Nosotros cazamos los <em>bugs</em> del software: hacemos sitios y sistemas para pymes, y con BugHunt el cliente reporta cualquier falla y ve cómo la resolvemos.</p>
       </div>
@@ -41,24 +44,24 @@
       </dl>
     </section>
 
-    <section class="valores" aria-labelledby="t-valores">
+    <section class="revelar" aria-labelledby="t-valores">
       <h2 class="titulo-seccion" id="t-valores">Lo que nos mueve</h2>
       <div class="accesos">
-        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Misión</span><h3>Que tu sitio funcione</h3><p>Dar a los negocios de la frontera sitios y sistemas confiables, y cuidarlos después de entregarlos.</p></article>
-        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Visión</span><h3>El aliado técnico de las pymes</h3><p>Ser en 2030 el equipo de confianza de 100 negocios de Juárez y El Paso.</p></article>
-        <article class="acceso-tarjeta"><span class="acceso-tarjeta__num">Cómo trabajamos</span><h3>Claro y cercano</h3><p>Precios en pesos, sin tecnicismos, con reuniones en persona y seguimiento visible en BugHunt.</p></article>
+        <article class="valor marco"><p class="sobretitulo">Misión</p><h3>Que tu sitio funcione</h3><p>Dar a los negocios de la frontera sitios y sistemas confiables, y cuidarlos después de entregarlos.</p></article>
+        <article class="valor marco"><p class="sobretitulo">Visión</p><h3>El aliado técnico de las pymes</h3><p>Ser en 2030 el equipo de confianza de 100 negocios de Juárez y El Paso.</p></article>
+        <article class="valor marco"><p class="sobretitulo">Cómo trabajamos</p><h3>Claro y cercano</h3><p>Precios en pesos, sin tecnicismos, con reuniones en persona y seguimiento visible en BugHunt.</p></article>
       </div>
     </section>
 
-    <section class="equipo" aria-labelledby="t-equipo">
+    <section class="revelar" aria-labelledby="t-equipo">
       <h2 class="titulo-seccion" id="t-equipo">El equipo</h2>
       <div class="equipo__lista">
-        <article class="persona"><span class="persona__inicial" aria-hidden="true">IV</span><div><h3>Ivan Valle Cortes</h3><p class="sub">Cofundador · Desarrollo y servidor</p></div></article>
-        <article class="persona"><span class="persona__inicial" aria-hidden="true">GR</span><div><h3>Gustavo Ríos Guillén</h3><p class="sub">Cofundador · Calidad y atención a clientes</p></div></article>
+        <article class="persona marco"><span class="persona__inicial" aria-hidden="true"><span>IV</span></span><div><h3>Ivan Valle Cortes</h3><p class="sub">Cofundador · Desarrollo y servidor</p></div></article>
+        <article class="persona marco"><span class="persona__inicial" aria-hidden="true"><span>GR</span></span><div><h3>Gustavo Ríos Guillén</h3><p class="sub">Cofundador · Calidad y atención a clientes</p></div></article>
       </div>
     </section>
 
-    <section class="contacto" aria-labelledby="t-contacto">
+    <section class="contacto revelar" aria-labelledby="t-contacto">
       <div class="contacto__datos">
         <h2 class="titulo-seccion" id="t-contacto">Contacto</h2>
         <dl>
@@ -70,9 +73,10 @@
         </dl>
         <p class="nota">Empresa ficticia creada para un proyecto escolar de la UTCJ. Los datos de contacto no son reales.</p>
       </div>
-      <div class="contacto__mapa" id="mapa" role="region" aria-label="Mapa de la ubicación de NailCode Studio"></div>
+      <div class="contacto__mapa marco mapa-marco"><div id="mapa" role="region" aria-label="Mapa de la ubicación de NailCode Studio"></div></div>
     </section>
   </main>
-  <script type="module" src="/js/acerca.js"></script>
+  <script type="module" src="/js/acerca.js?v=20261202"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202"></script>
 </body>
 </html>

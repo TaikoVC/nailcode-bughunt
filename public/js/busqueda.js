@@ -52,7 +52,7 @@ async function buscar() {
 
       const li = document.createElement('li');
       li.dataset.id = l.id;
-      li.innerHTML = '<button class="resultado" type="button"><b></b><span></span><small></small></button><button class="boton boton--chico" type="button">Proponer</button>';
+      li.innerHTML = '<button class="resultado" type="button"><b></b><span></span><small></small></button><button class="boton boton--fantasma boton--chico" type="button">Proponer</button>';
       li.querySelector('b').textContent = l.nombre;
       li.querySelector('span').textContent = l.direccion ?? '';
       li.querySelector('small').textContent = formatoDistancia(l.distancia);
