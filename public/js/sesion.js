@@ -8,7 +8,7 @@ async function cargarUsuario() {
 export const usuario = await cargarUsuario();
 document.querySelector('#nombre-usuario').textContent = usuario.nombre;
 
-for (const a of document.querySelectorAll('.barra__nav a')) {
+for (const a of document.querySelectorAll('.barra a')) {
   if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page');
 }
 

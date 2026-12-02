@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080f">
+  <title>Ajustes | BugHunt · NailCode Studio</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202b">
+  <script src="/js/preferencias.js?v=20261202b"></script>
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"></div>
+  <header class="barra">
+    <a class="marca" href="/inicio"><img src="/logo.svg" alt="" width="32" height="32"><span>BugHunt</span></a>
+    <button class="barra__menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Principal">
+      <a href="/inicio">Inicio</a>
+      <a href="/busqueda">Búsqueda</a>
+      <a href="/productos">Productos</a>
+      <a href="/acerca">Acerca de</a>
+    </nav>
+    <div class="barra__usuario">
+      <a id="nombre-usuario" class="chip" href="/perfil" title="Tu perfil"></a>
+      <a class="barra__ajustes" href="/ajustes" title="Ajustes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="barra__ajustes-texto">Ajustes</span></a>
+      <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
+    </div>
+  </header>
+  <main class="contenido contenido--angosto">
+    <header class="encabezado aparecer">
+      <p class="sobretitulo">Ajustes</p>
+      <h1>Ajusta BugHunt <em>a tu manera</em></h1>
+      <p class="sub">Las preferencias de pantalla se guardan en este dispositivo. Las de seguridad aplican a toda tu cuenta.</p>
+    </header>
+
+    <section class="ajustes marco" aria-labelledby="t-pantalla">
+      <h2 id="t-pantalla">Pantalla</h2>
+      <div class="ajuste">
+        <div><b>Efectos de ambiente</b><p class="sub">Partículas de luz, halos y animaciones de entrada. Apágalos si tu equipo es lento o prefieres menos movimiento.</p></div>
+        <label class="interruptor"><input type="checkbox" id="a-ambiente" role="switch"><span aria-hidden="true"></span><span class="solo-lector">Efectos de ambiente</span></label>
+      </div>
+      <div class="ajuste">
+        <div><b>Tamaño del texto</b><p class="sub">Agranda toda la letra de la aplicación.</p></div>
+        <div class="segmentos" role="radiogroup" aria-label="Tamaño del texto">
+          <label><input type="radio" name="texto" value="normal"><span>Normal</span></label>
+          <label><input type="radio" name="texto" value="grande"><span>Grande</span></label>
+        </div>
+      </div>
+      <div class="ajuste">
+        <div><b>Unidades de temperatura</b><p class="sub">Para el clima de la pantalla de inicio.</p></div>
+        <div class="segmentos" role="radiogroup" aria-label="Unidades de temperatura">
+          <label><input type="radio" name="unidades" value="c"><span>°C</span></label>
+          <label><input type="radio" name="unidades" value="f"><span>°F</span></label>
+        </div>
+      </div>
+      <p class="aviso aviso--ok" id="aviso-pantalla" role="status"></p>
+    </section>
+
+    <section class="ajustes marco" aria-labelledby="t-seguridad">
+      <h2 id="t-seguridad">Seguridad</h2>
+      <div class="ajuste">
+        <div><b>Sesiones abiertas</b><p class="sub" id="sesiones-texto">Revisando…</p></div>
+        <button class="boton boton--fantasma boton--chico" id="btn-sesiones" type="button">Cerrar las demás</button>
+      </div>
+      <div class="ajuste">
+        <div><b>Contraseña y datos</b><p class="sub">Cámbialos desde tu perfil.</p></div>
+        <a class="boton boton--fantasma boton--chico" href="/perfil">Ir al perfil</a>
+      </div>
+      <p class="aviso" id="aviso-seguridad" role="status"></p>
+    </section>
+
+    <section class="ajustes ajustes--peligro marco" aria-labelledby="t-eliminar">
+      <h2 id="t-eliminar">Eliminar cuenta</h2>
+      <div class="ajuste">
+        <div><b>Borrar mi cuenta y mis datos</b><p class="sub">Se eliminan tu perfil, tus reuniones y tu historial de compras. No se puede deshacer.</p></div>
+        <button class="boton boton--peligro boton--chico" id="btn-eliminar" type="button">Eliminar cuenta</button>
+      </div>
+    </section>
+
+    <dialog class="dialogo marco" id="dialogo-eliminar">
+      <form method="dialog" id="form-eliminar">
+        <p class="sobretitulo">Eliminar cuenta</p>
+        <h2>¿Seguro que quieres irte?</h2>
+        <p class="sub">Escribe tu contraseña para confirmar. Esta acción no se puede deshacer.</p>
+        <div class="campo"><label for="e-password">Contraseña</label><input id="e-password" type="password" autocomplete="current-password" required></div>
+        <p class="aviso" id="aviso-eliminar" role="alert"></p>
+        <div class="dialogo__acciones">
+          <button class="boton boton--fantasma" value="cancelar" formnovalidate>Cancelar</button>
+          <button class="boton boton--peligro" value="ok">Eliminar definitivamente</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="/js/ajustes.js?v=20261202b"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202b"></script>
+</body>
+</html>

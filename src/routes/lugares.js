@@ -8,7 +8,7 @@ const router = Router();
 const CATEGORIAS = {
   cafes: 'catering.cafe',
   restaurantes: 'catering.restaurant',
-  bibliotecas: 'education.library',
+  parques: 'leisure.park',
   plazas: 'commercial.shopping_mall',
 };
 

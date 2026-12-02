@@ -9,8 +9,8 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/estilos.css?v=20261202">
-  <script src="/js/preferencias.js?v=20261202"></script>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202b">
+  <script src="/js/preferencias.js?v=20261202b"></script>
 </head>
 <body>
   <div class="fondo" aria-hidden="true"></div>
@@ -24,47 +24,65 @@
       <a href="/acerca">Acerca de</a>
     </nav>
     <div class="barra__usuario">
-      <span id="nombre-usuario" class="chip"></span>
+      <a id="nombre-usuario" class="chip" href="/perfil" title="Tu perfil"></a>
+      <a class="barra__ajustes" href="/ajustes" title="Ajustes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="barra__ajustes-texto">Ajustes</span></a>
       <button class="boton boton--fantasma boton--chico" id="salir">Salir</button>
     </div>
   </header>
-  <main class="contenido">
-    <section class="panel-dia">
-      <div class="panel-dia__saludo aparecer">
+  <main class="contenido contenido--inicio">
+    <section class="bienvenida">
+      <div class="bienvenida__saludo aparecer">
         <p class="sobretitulo" id="fecha"></p>
         <h1 id="saludo">Hola.</h1>
-        <p class="ubicacion" id="ubicacion" aria-live="polite">Buscando tu ubicación…</p>
-        <p class="consejo" id="consejo"></p>
+        <p class="sub">Esto es lo que podemos hacer hoy por tu negocio.</p>
       </div>
-      <article class="clima marco" id="clima" aria-busy="true" aria-label="Clima actual">
-        <div class="clima__icono" id="clima-icono"></div>
-        <div>
+      <aside class="clima marco" id="clima" aria-busy="true" aria-label="Clima de hoy">
+        <div class="clima__fila">
+          <div class="clima__icono" id="clima-icono"></div>
           <p class="clima__temp"><span id="clima-temp">--</span><small id="clima-unidad">°C</small></p>
-          <p class="clima__desc" id="clima-desc">Cargando el clima…</p>
+          <div class="clima__texto">
+            <p class="clima__desc" id="clima-desc">Cargando el clima…</p>
+            <p class="ubicacion" id="ubicacion" aria-live="polite">Buscando tu ubicación…</p>
+          </div>
+        </div>
+        <p class="consejo" id="consejo"></p>
+        <details class="clima__mas">
+          <summary>Pronóstico y detalles</summary>
           <dl class="clima__datos">
             <div><dt>Sensación</dt><dd id="clima-sens">--</dd></div>
             <div><dt>Humedad</dt><dd id="clima-hum">--</dd></div>
             <div><dt>Viento</dt><dd id="clima-viento">--</dd></div>
           </dl>
+          <ol class="pronostico" id="pronostico" aria-label="Pronóstico de 5 días"></ol>
+        </details>
+      </aside>
+    </section>
+
+    <section class="vitrina" aria-labelledby="t-vitrina">
+      <header class="vitrina__cab">
+        <div>
+          <p class="sobretitulo">Servicios</p>
+          <h2 id="t-vitrina">Elige cómo cuidamos tu sitio</h2>
         </div>
-      </article>
+        <a class="enlace-ornato" href="/productos">Ver catálogo completo <span aria-hidden="true">→</span></a>
+      </header>
+      <p class="aviso" id="aviso" role="alert"></p>
+      <div class="vitrina__cuerpo">
+        <div id="destacado" class="vitrina__destacado"><div class="producto marco producto--cargando" aria-hidden="true"></div></div>
+        <ul id="otros" class="vitrina__otros" aria-label="Otros servicios"></ul>
+      </div>
     </section>
 
-    <section class="revelar" aria-labelledby="t-pron">
-      <h2 class="titulo-seccion" id="t-pron">Los próximos cinco días</h2>
-      <ol class="pronostico" id="pronostico"></ol>
-    </section>
-
-    <section class="revelar" aria-labelledby="t-accesos">
-      <h2 class="titulo-seccion" id="t-accesos">¿Qué quieres hacer hoy?</h2>
-      <div class="accesos">
-        <a class="ruta marco" href="/busqueda"><span class="ruta__num" aria-hidden="true">I</span><h3>Agenda una reunión</h3><p>Elige un café o restaurante cerca de ti y nosotros llegamos.</p><span class="ruta__ir">Buscar lugar <span aria-hidden="true">→</span></span></a>
-        <a class="ruta marco" href="/productos"><span class="ruta__num" aria-hidden="true">II</span><h3>Contrata un servicio</h3><p>Sitios, sistemas y mantenimiento con BugHunt incluido.</p><span class="ruta__ir">Ver catálogo <span aria-hidden="true">→</span></span></a>
-        <a class="ruta marco" href="/acerca"><span class="ruta__num" aria-hidden="true">III</span><h3>Conócenos</h3><p>Quiénes somos y dónde estamos en Plaza Pinocelli.</p><span class="ruta__ir">Leer más <span aria-hidden="true">→</span></span></a>
+    <section class="revelar" aria-labelledby="t-actividad">
+      <h2 class="titulo-seccion" id="t-actividad">Tu actividad</h2>
+      <div class="actividad">
+        <a class="ficha marco" href="/busqueda"><span class="sobretitulo">Próxima reunión</span><b id="act-reunion">Sin reuniones</b><span class="sub" id="act-reunion-det">Elige un café, restaurante o parque cerca de ti.</span><span class="ruta__ir">Agendar <span aria-hidden="true">→</span></span></a>
+        <a class="ficha marco" href="/productos#t-compras"><span class="sobretitulo">Servicios contratados</span><b id="act-compras">Ninguno aún</b><span class="sub" id="act-compras-det">Tus compras y folios aparecen aquí.</span><span class="ruta__ir">Ver compras <span aria-hidden="true">→</span></span></a>
+        <a class="ficha marco" href="/perfil"><span class="sobretitulo">Tu cuenta</span><b>Perfil y seguridad</b><span class="sub">Actualiza tus datos o cambia tu contraseña.</span><span class="ruta__ir">Abrir perfil <span aria-hidden="true">→</span></span></a>
       </div>
     </section>
   </main>
-  <script type="module" src="/js/inicio.js?v=20261202"></script>
-  <script type="module" src="/js/ambiente.js?v=20261202"></script>
+  <script type="module" src="/js/inicio.js?v=20261202b"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202b"></script>
 </body>
 </html>

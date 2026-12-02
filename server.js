@@ -11,6 +11,7 @@ import authRoutes from './src/routes/auth.js';
 import climaRoutes from './src/routes/clima.js';
 import lugaresRoutes from './src/routes/lugares.js';
 import productosRoutes from './src/routes/productos.js';
+import cuentaRoutes from './src/routes/cuenta.js';
 import { requiereSesion, soloJsonMismoOrigen } from './src/middleware/auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -55,6 +56,7 @@ app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones', '/api
 app.use('/api', climaRoutes);
 app.use('/api', lugaresRoutes);
 app.use('/api', productosRoutes);
+app.use('/api/cuenta', requiereSesion, cuentaRoutes);
 
 app.get('/api/salud', (req, res) => {
   res.json({ ok: true, servicio: 'BugHunt', hora: new Date().toISOString() });
@@ -67,6 +69,8 @@ const privadas = {
   '/productos': 'productos.html',
   '/acerca': 'acerca.html',
   '/pago-exitoso': 'pago-exitoso.html',
+  '/perfil': 'perfil.html',
+  '/ajustes': 'ajustes.html',
 };
 for (const [ruta, archivo] of Object.entries(privadas)) {
   app.get(ruta, requiereSesion, (req, res) => res.sendFile(path.join(__dirname, 'views', archivo)));
