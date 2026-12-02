@@ -9,8 +9,8 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/estilos.css?v=20261202b">
-  <script src="/js/preferencias.js?v=20261202b"></script>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202c">
+  <script src="/js/preferencias.js?v=20261202c"></script>
 </head>
 <body>
   <div class="fondo" aria-hidden="true"></div>
@@ -37,12 +37,31 @@
     </header>
     <p class="aviso" id="aviso" role="alert"></p>
     <div id="catalogo" class="catalogo" aria-busy="true"></div>
+    <section id="suscripciones" class="revelar" aria-labelledby="t-subs" hidden>
+      <h2 class="titulo-seccion" id="t-subs">Tus suscripciones</h2>
+      <p class="sub politica">Cancela cuando quieras, sin penalización: el servicio sigue activo hasta el final del mes que ya pagaste y después no se renueva. No hay reembolsos parciales del mes en curso, y puedes reactivarla antes de esa fecha. Te avisamos por correo de cada cambio.</p>
+      <p class="aviso" id="aviso-subs" role="status"></p>
+      <ul class="registros suscripciones" id="lista-subs"></ul>
+    </section>
+
+    <dialog class="dialogo marco" id="dialogo-cancelar">
+      <form method="dialog" id="form-cancelar">
+        <p class="sobretitulo">Cancelar suscripción</p>
+        <h2 id="cancelar-nombre">Servicio</h2>
+        <p class="sub" id="cancelar-detalle"></p>
+        <div class="dialogo__acciones">
+          <button class="boton boton--fantasma" value="no" formnovalidate>Conservarla</button>
+          <button class="boton boton--peligro" value="ok">Sí, cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
     <section class="revelar" aria-labelledby="t-compras">
       <h2 class="titulo-seccion" id="t-compras">Tus compras</h2>
       <ul class="registros" id="compras"><li class="vacio">Aún no has contratado nada.</li></ul>
     </section>
   </main>
-  <script type="module" src="/js/productos.js?v=20261202b"></script>
-  <script type="module" src="/js/ambiente.js?v=20261202b"></script>
+  <script type="module" src="/js/productos.js?v=20261202c"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202c"></script>
 </body>
 </html>

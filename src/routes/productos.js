@@ -83,7 +83,15 @@ router.get('/pagos/confirmar', async (req, res, next) => {
     if (pagado && pedido.estado !== 'pagado') {
       // Solo la petición que realmente cambia el estado manda el ticket (evita correos duplicados si se recarga).
       const [r] = await pool.execute("UPDATE pedidos SET estado = 'pagado' WHERE id = ? AND estado <> 'pagado'", [pedido.id]);
-      if (r.affectedRows === 1) enviarTicket(req.session.usuario, pedido, sesion.id);   // sin await: la página no espera al correo
+      if (r.affectedRows === 1) {                       // sin await: la página no espera a los correos
+        enviarTicket(req.session.usuario, pedido, sesion.id);
+        avisarEmpresa(`Nueva compra #${String(pedido.id).padStart(5, '0')}: ${pedido.nombre}`, [
+          ['Cliente', `${req.session.usuario.nombre} <${req.session.usuario.email}>`],
+          ['Servicio', `${pedido.nombre}${pedido.periodo === 'mensual' ? ' (mensual)' : ''}`],
+          ['Total', `${pesos(pedido.monto_centavos)} MXN`],
+          ['Stripe', sesion.id.slice(-12)],
+        ]);
+      }
     }
     res.json({ pagado, producto: pedido.nombre, monto_centavos: pedido.monto_centavos, periodo: pedido.periodo, folio: pedido.id });
   } catch (err) { next(err); }
@@ -114,6 +122,99 @@ function enviarTicket(usuario, pedido, stripeId) {
   const texto = `Ticket ${folio} · ${fecha}\nServicio: ${pedido.nombre}\nSubtotal: ${pesos(subtotal)}\nIVA 16 %: ${pesos(total - subtotal)}\nTotal: ${pesos(total)} MXN${mensual ? ' por mes' : ''}`;
   enviarCorreo({ para: usuario.email, nombre: usuario.nombre, asunto: `Tu ticket de compra ${folio} · NailCode Studio`, html, texto })
     .catch((err) => console.error('[ticket]', err));
+}
+
+// Copia interna de cada movimiento al correo de la empresa (CORREO_EMPRESA o, si no existe, el remitente).
+function avisarEmpresa(asunto, datos) {
+  const para = process.env.CORREO_EMPRESA || process.env.CORREO_REMITENTE;
+  if (!para) return;
+  const filas = datos.map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #1d2739;color:#9aa3b5;font-size:13px">${esc(k)}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #1d2739;color:#ece6d6">${esc(v)}</td></tr>`).join('');
+  enviarCorreo({
+    para, nombre: 'NailCode Studio', asunto: `[BugHunt] ${asunto}`,
+    html: plantilla({ sobretitulo: 'Aviso interno', titulo: asunto, cuerpo: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${filas}</table>` }),
+    texto: datos.map(([k, v]) => `${k}: ${v}`).join('\n'),
+  }).catch((err) => console.error('[aviso empresa]', err));
+}
+
+// ---------- Suscripciones (mantenimiento y BugHunt Pro) ----------
+// Política, la habitual en servicios mensuales: se cancela cuando el cliente quiera, sin penalización;
+// el servicio sigue hasta el final del mes ya pagado y ya no se renueva; no hay reembolso parcial;
+// mientras no llegue esa fecha se puede reactivar. Stripe es la fuente de verdad del estado.
+const fechaLarga = (seg) => new Date(seg * 1000).toLocaleDateString('es-MX', { timeZone: 'America/Ciudad_Juarez', day: 'numeric', month: 'long', year: 'numeric' });
+
+async function suscripcionDe(pedido) {
+  const sesion = await stripe.checkout.sessions.retrieve(pedido.stripe_session_id, { expand: ['subscription'] });
+  const sub = sesion.subscription;
+  if (!sub || typeof sub !== 'object') return null;
+  const fin = sub.items?.data?.[0]?.current_period_end ?? sub.current_period_end ?? sub.cancel_at;
+  return { id: sub.id, estado: sub.status, cancelada: Boolean(sub.cancel_at_period_end || sub.cancel_at), fin };
+}
+
+async function pedidoMensual(req, folio) {
+  const [[p]] = await pool.execute(
+    `SELECT p.id, p.stripe_session_id, p.monto_centavos, pr.nombre, pr.periodo FROM pedidos p
+     JOIN productos pr ON pr.id = p.producto_id
+     WHERE p.id = ? AND p.usuario_id = ? AND p.estado = 'pagado' AND pr.periodo = 'mensual'`,
+    [folio, req.session.usuario.id]);
+  return p;
+}
+
+// GET /api/suscripciones → las suscripciones del usuario con su estado real en Stripe
+router.get('/suscripciones', async (req, res, next) => {
+  try {
+    const [filas] = await pool.execute(
+      `SELECT p.id, p.stripe_session_id, p.monto_centavos, pr.nombre FROM pedidos p
+       JOIN productos pr ON pr.id = p.producto_id
+       WHERE p.usuario_id = ? AND p.estado = 'pagado' AND pr.periodo = 'mensual' AND p.stripe_session_id IS NOT NULL
+       ORDER BY p.creado_en DESC LIMIT 10`, [req.session.usuario.id]);
+    const lista = await Promise.all(filas.map(async (f) => {
+      const s = await suscripcionDe(f).catch(() => null);
+      return s && { folio: f.id, nombre: f.nombre, monto_centavos: f.monto_centavos, estado: s.estado, cancelada: s.cancelada, fin: s.fin };
+    }));
+    res.json(lista.filter(Boolean));
+  } catch (err) { next(err); }
+});
+
+const folioValido = z.coerce.number().int().positive().max(4294967295);
+
+// POST /api/suscripciones/:folio/cancelar → no se renueva al terminar el mes pagado
+// POST /api/suscripciones/:folio/reanudar → deshace la cancelación antes de esa fecha
+for (const accion of ['cancelar', 'reanudar']) {
+  router.post(`/suscripciones/:folio/${accion}`, async (req, res, next) => {
+    const folio = folioValido.safeParse(req.params.folio);
+    if (!folio.success) return res.status(400).json({ error: 'Folio no válido.' });
+    try {
+      const pedido = await pedidoMensual(req, folio.data);
+      if (!pedido) return res.status(404).json({ error: 'No encontramos esa suscripción en tu cuenta.' });
+      const s = await suscripcionDe(pedido);
+      if (!s || !['active', 'trialing', 'past_due'].includes(s.estado)) return res.status(409).json({ error: 'Esa suscripción ya terminó.' });
+      const cancelar = accion === 'cancelar';
+      if (s.cancelada === cancelar) return res.status(409).json({ error: cancelar ? 'Ya estaba cancelada.' : 'Ya estaba activa.' });
+      await stripe.subscriptions.update(s.id, { cancel_at_period_end: cancelar });
+      const fecha = fechaLarga(s.fin);
+      const u = req.session.usuario;
+      const nombre = u.nombre.split(' ')[0];
+      enviarCorreo({
+        para: u.email, nombre: u.nombre,
+        asunto: cancelar ? `Cancelaste ${pedido.nombre} · NailCode Studio` : `Reactivaste ${pedido.nombre} · NailCode Studio`,
+        html: plantilla({
+          sobretitulo: cancelar ? 'Suscripción cancelada' : 'Suscripción reactivada',
+          titulo: cancelar ? `Listo, ${nombre}` : `Qué bueno que sigues, ${nombre}`,
+          cuerpo: cancelar
+            ? `<p>Cancelaste <b>${esc(pedido.nombre)}</b> (folio #${String(pedido.id).padStart(5, '0')}). No hay penalización: el servicio sigue activo hasta el <b>${esc(fecha)}</b> y después ya no se renueva ni se te cobra.</p><p>Si cambias de opinión antes de esa fecha, puedes reactivarla desde Productos en BugHunt.</p>`
+            : `<p>Reactivaste <b>${esc(pedido.nombre)}</b> (folio #${String(pedido.id).padStart(5, '0')}). Se renovará normalmente el <b>${esc(fecha)}</b>.</p>`,
+        }),
+        texto: cancelar
+          ? `Cancelaste ${pedido.nombre}. Sigue activo hasta el ${fecha} y después ya no se renueva.`
+          : `Reactivaste ${pedido.nombre}. Se renovará el ${fecha}.`,
+      }).catch((err) => console.error('[suscripción]', err));
+      avisarEmpresa(`${cancelar ? 'Cancelación' : 'Reactivación'} #${String(pedido.id).padStart(5, '0')}: ${pedido.nombre}`, [
+        ['Cliente', `${u.nombre} <${u.email}>`], ['Servicio', pedido.nombre],
+        [cancelar ? 'Activo hasta' : 'Próxima renovación', fecha],
+      ]);
+      res.json({ ok: true, cancelada: cancelar, fin: s.fin });
+    } catch (err) { next(err); }
+  });
 }
 
 // GET /api/pedidos → historial de compras del usuario

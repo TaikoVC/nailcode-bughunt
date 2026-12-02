@@ -15,6 +15,8 @@ export async function enviarCorreo({ para, nombre, asunto, html, texto }) {
       body: JSON.stringify({
         sender: { name: 'NailCode Studio', email: process.env.CORREO_REMITENTE },
         to: [{ email: para, name: nombre }],
+        // Brevo reescribe el remitente de Gmail; así las respuestas del cliente llegan al correo de la empresa.
+        replyTo: { email: process.env.CORREO_EMPRESA || process.env.CORREO_REMITENTE, name: 'NailCode Studio' },
         subject: asunto,
         htmlContent: html,
         textContent: texto,

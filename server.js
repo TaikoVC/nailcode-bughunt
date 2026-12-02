@@ -52,7 +52,7 @@ app.use(session({
 
 app.use('/api', soloJsonMismoOrigen);
 app.use('/api/auth', authRoutes);
-app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones', '/api/productos', '/api/pagos', '/api/pedidos'], requiereSesion);
+app.use(['/api/clima', '/api/ubicacion', '/api/lugares', '/api/reuniones', '/api/productos', '/api/pagos', '/api/pedidos', '/api/suscripciones'], requiereSesion);
 app.use('/api', climaRoutes);
 app.use('/api', lugaresRoutes);
 app.use('/api', productosRoutes);

@@ -45,3 +45,83 @@ if (compras.length) {
     return li;
   }));
 }
+
+// ---------- Suscripciones: cancelar y reactivar ----------
+const fecha = (seg) => new Date(seg * 1000).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+const avisoSubs = $('#aviso-subs');
+const dialogo = $('#dialogo-cancelar');
+let elegida = null;
+
+async function accion(folio, que) {
+  const r = await fetch(`/api/suscripciones/${folio}/${que}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error);
+  return d;
+}
+
+function filaSuscripcion(s) {
+  const li = document.createElement('li');
+  li.innerHTML = '<div><b></b><span class="sub"></span></div><span class="etiqueta"></span><button class="boton boton--chico" type="button"></button>';
+  li.querySelector('b').textContent = `${s.nombre} · ${pesos(s.monto_centavos)}/mes`;
+  const boton = li.querySelector('button');
+  const etiqueta = li.querySelector('.etiqueta');
+  const activa = ['active', 'trialing', 'past_due'].includes(s.estado);
+  if (!activa) {
+    etiqueta.textContent = 'Terminada';
+    li.querySelector('.sub').textContent = `Folio ${s.folio}`;
+    boton.remove();
+  } else if (s.cancelada) {
+    etiqueta.textContent = 'Cancelada';
+    etiqueta.classList.add('etiqueta--aviso');
+    li.querySelector('.sub').textContent = `Activa hasta el ${fecha(s.fin)} · folio ${s.folio}`;
+    boton.textContent = 'Reactivar';
+    boton.classList.add('boton--fantasma');
+    boton.addEventListener('click', async () => {
+      boton.disabled = true;
+      try {
+        await accion(s.folio, 'reanudar');
+        avisoSubs.className = 'aviso aviso--ok';
+        avisoSubs.textContent = `Reactivaste ${s.nombre}. Te enviamos la confirmación por correo.`;
+        cargarSuscripciones();
+      } catch (err) { avisoSubs.className = 'aviso aviso--error'; avisoSubs.textContent = err.message; boton.disabled = false; }
+    });
+  } else {
+    etiqueta.textContent = 'Activa';
+    li.querySelector('.sub').textContent = `Se renueva el ${fecha(s.fin)} · folio ${s.folio}`;
+    boton.textContent = 'Cancelar';
+    boton.classList.add('boton--peligro');
+    boton.addEventListener('click', () => {
+      elegida = s;
+      $('#cancelar-nombre').textContent = s.nombre;
+      $('#cancelar-detalle').textContent = `Sin penalización. Seguirá activa hasta el ${fecha(s.fin)} y después ya no se cobra. Puedes reactivarla antes de esa fecha.`;
+      dialogo.showModal();
+    });
+  }
+  return li;
+}
+
+$('#form-cancelar').addEventListener('submit', async (e) => {
+  if (e.submitter?.value !== 'ok' || !elegida) return;      // "Conservarla" solo cierra
+  e.preventDefault();
+  e.submitter.disabled = true;
+  try {
+    await accion(elegida.folio, 'cancelar');
+    dialogo.close();
+    avisoSubs.className = 'aviso aviso--ok';
+    avisoSubs.textContent = `Cancelaste ${elegida.nombre}. Sigue activa hasta el ${fecha(elegida.fin)}; te enviamos el aviso por correo.`;
+    cargarSuscripciones();
+  } catch (err) {
+    dialogo.close();
+    avisoSubs.className = 'aviso aviso--error';
+    avisoSubs.textContent = err.message;
+  } finally { e.submitter.disabled = false; }
+});
+
+async function cargarSuscripciones() {
+  const r = await fetch('/api/suscripciones');
+  if (!r.ok) return;
+  const subs = await r.json();
+  $('#suscripciones').hidden = !subs.length;
+  $('#lista-subs').replaceChildren(...subs.map(filaSuscripcion));
+}
+cargarSuscripciones();

@@ -231,6 +231,7 @@ p { text-wrap: pretty; }
   .barra__ajustes { width: auto; height: auto; display: inline-flex; gap: 8px; margin-left: auto; padding: 10px 12px; font: 600 .7rem/1 var(--f-ornato); letter-spacing: .2em; text-transform: uppercase; }
   .barra__ajustes-texto { position: static; width: auto; height: auto; clip: auto; }
   .barra__nav a { padding: 16px 4px; font-size: .8rem; border-bottom: 1px solid var(--piedra); }
+  .barra__nav a:last-child { border-bottom: 0; }
   .barra__nav a::after { left: auto; right: 6px; bottom: 50%; translate: 0 50%; }
 }
 
@@ -566,3 +567,11 @@ html[data-ambiente="no"] .aparecer > *, html[data-ambiente="no"] .clima__icono::
   .ajustes { padding: 22px 18px 8px; }
   .ajuste { flex-direction: column; align-items: start; gap: 12px; }
 }
+
+/* Suscripciones (Productos) */
+.politica { max-width: 70ch; margin: -12px 0 20px; font-size: .95rem; }
+.suscripciones li { grid-template-columns: 1fr auto auto; }
+.suscripciones li > div { display: grid; gap: 2px; }
+.suscripciones .sub { font-size: .88rem; }
+.etiqueta--aviso { color: var(--error); border-color: rgba(255,138,122,.45); }
+@media (max-width: 900px) { .suscripciones li { grid-template-columns: 1fr auto; } .suscripciones li .boton { grid-column: 1 / -1; justify-self: start; } }
