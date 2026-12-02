@@ -2,6 +2,7 @@ import { Router } from 'express';
 import Stripe from 'stripe';
 import { z } from 'zod';
 import { pool } from '../db.js';
+import { enviarCorreo, plantilla, esc } from '../correo.js';
 
 const router = Router();
 // Cliente de Stripe con fetch nativo de Node. La llave secreta (sk_test_...) vive solo en el servidor.
@@ -70,7 +71,7 @@ router.get('/pagos/confirmar', async (req, res, next) => {
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return res.status(400).json({ error: 'Pago no válido.' });
   try {
     const [[pedido]] = await pool.execute(
-      `SELECT p.id, p.estado, p.monto_centavos, pr.nombre, pr.periodo FROM pedidos p
+      `SELECT p.id, p.estado, p.monto_centavos, p.creado_en, pr.nombre, pr.periodo FROM pedidos p
        JOIN productos pr ON pr.id = p.producto_id
        WHERE p.stripe_session_id = ? AND p.usuario_id = ?`,
       [id, req.session.usuario.id],
@@ -80,11 +81,40 @@ router.get('/pagos/confirmar', async (req, res, next) => {
     const sesion = await stripe.checkout.sessions.retrieve(id);
     const pagado = sesion.payment_status === 'paid' && sesion.client_reference_id === String(pedido.id);
     if (pagado && pedido.estado !== 'pagado') {
-      await pool.execute("UPDATE pedidos SET estado = 'pagado' WHERE id = ?", [pedido.id]);
+      // Solo la petición que realmente cambia el estado manda el ticket (evita correos duplicados si se recarga).
+      const [r] = await pool.execute("UPDATE pedidos SET estado = 'pagado' WHERE id = ? AND estado <> 'pagado'", [pedido.id]);
+      if (r.affectedRows === 1) enviarTicket(req.session.usuario, pedido, sesion.id);   // sin await: la página no espera al correo
     }
     res.json({ pagado, producto: pedido.nombre, monto_centavos: pedido.monto_centavos, periodo: pedido.periodo, folio: pedido.id });
   } catch (err) { next(err); }
 });
+
+// Ticket de compra por correo. Los precios ya incluyen IVA (16 %): se desglosa a partir del total.
+const pesos = (c) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(c / 100);
+function enviarTicket(usuario, pedido, stripeId) {
+  const total = pedido.monto_centavos;
+  const subtotal = Math.round(total / 1.16);
+  const folio = `#${String(pedido.id).padStart(5, '0')}`;
+  const fecha = new Date().toLocaleString('es-MX', { timeZone: 'America/Ciudad_Juarez', dateStyle: 'long', timeStyle: 'short' });
+  const mensual = pedido.periodo === 'mensual';
+  const fila = (k, v, fuerte = false) => `<tr><td style="padding:10px 0;border-bottom:1px solid #1d2739;color:#9aa3b5;font-size:13px">${esc(k)}</td>
+    <td align="right" style="padding:10px 0;border-bottom:1px solid #1d2739;${fuerte ? 'font-size:18px;font-weight:bold;color:#ece6d6' : 'color:#ece6d6'}">${esc(v)}</td></tr>`;
+  const html = plantilla({
+    sobretitulo: `Ticket de compra ${folio}`,
+    titulo: '¡Gracias por tu compra!',
+    cuerpo: `<p>Hola, ${esc(usuario.nombre.split(' ')[0])}. Recibimos tu pago; te escribimos en menos de 24 horas para empezar.</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0">
+        ${fila('Folio', folio)}${fila('Fecha', fecha)}${fila('Cliente', usuario.nombre)}
+        ${fila('Servicio', `${pedido.nombre}${mensual ? ' (mensual)' : ''}`)}
+        ${fila('Subtotal', pesos(subtotal))}${fila('IVA 16 %', pesos(total - subtotal))}
+        ${fila(mensual ? 'Total por mes' : 'Total', `${pesos(total)} MXN`, true)}
+      </table>
+      <p style="font-size:12px;color:#9aa3b5">Pago procesado por Stripe en modo de prueba (no se hizo ningún cargo real). Referencia: ${esc(stripeId.slice(-12))}</p>`,
+  });
+  const texto = `Ticket ${folio} · ${fecha}\nServicio: ${pedido.nombre}\nSubtotal: ${pesos(subtotal)}\nIVA 16 %: ${pesos(total - subtotal)}\nTotal: ${pesos(total)} MXN${mensual ? ' por mes' : ''}`;
+  enviarCorreo({ para: usuario.email, nombre: usuario.nombre, asunto: `Tu ticket de compra ${folio} · NailCode Studio`, html, texto })
+    .catch((err) => console.error('[ticket]', err));
+}
 
 // GET /api/pedidos → historial de compras del usuario
 router.get('/pedidos', async (req, res, next) => {

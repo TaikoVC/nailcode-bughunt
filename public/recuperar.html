@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080f">
+  <title>Recuperar contraseña | BugHunt · NailCode Studio</title>
+  <meta name="description" content="Recupera el acceso a tu cuenta de BugHunt.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/fuentes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=20261202b">
+  <script src="/js/preferencias.js?v=20261202b"></script>
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"></div>
+  <main class="acceso">
+    <section class="acceso__escena">
+      <a class="marca" href="/"><img src="/logo.svg" alt="" width="38" height="38"><span>NailCode Studio</span></a>
+      <div class="escena__texto aparecer">
+        <p class="sobretitulo">Recuperar acceso</p>
+        <h1>Todos perdemos <em>la llave</em> alguna vez.</h1>
+        <p>Te mandamos un enlace a tu correo para que crees una contraseña nueva. Sirve una sola vez y vence en 30 minutos.</p>
+      </div>
+      <ul class="bitacora" aria-label="Cómo funciona">
+        <li><b>I</b><span>Escribe el correo de tu cuenta</span><span>1 min</span></li>
+        <li><b>II</b><span>Abre el enlace que te enviamos</span><span>30 min</span></li>
+        <li><b>III</b><span>Crea tu contraseña nueva</span><span>listo</span></li>
+      </ul>
+    </section>
+    <section class="acceso__form">
+      <form class="tarjeta marco" id="form-recuperar" novalidate>
+        <p class="sobretitulo">Recuperar</p>
+        <h2>¿Olvidaste tu contraseña?</h2>
+        <p class="sub">Escribe el correo con el que te registraste.</p>
+        <div class="campo">
+          <label for="email">Correo</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <p class="aviso" id="aviso" role="alert"></p>
+        <button class="boton" type="submit">Enviar enlace <span class="flecha" aria-hidden="true">→</span></button>
+        <p class="cambio"><a href="/login.html">Volver a entrar</a></p>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/js/recuperar.js?v=20261202b"></script>
+  <script type="module" src="/js/ambiente.js?v=20261202b"></script>
+</body>
+</html>
